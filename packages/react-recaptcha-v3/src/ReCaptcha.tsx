@@ -23,7 +23,6 @@ type ReCaptchaProps = {
 export default function ReCaptcha({ action, onVerify, refreshReCaptcha }: ReCaptchaProps) {
   const { container, executeRecaptcha } = useReCaptcha();
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies(refreshReCaptcha): refreshReCaptcha provides a way to execute reCAPTCHA again
   useEffect(() => {
     if (!executeRecaptcha) {
       return;
