@@ -18,15 +18,9 @@ describe('loadScript', () => {
       src: 'https://example.com/script.js',
     });
 
-    const script = document.head.querySelector(
-      'script[src="https://example.com/script.js"]',
-    ) as HTMLScriptElement | null;
+    const script = document.head.querySelector('script[src="https://example.com/script.js"]');
 
-    expect(script).not.toBeNull();
-
-    if (!script) {
-      throw new Error('Script not found');
-    }
+    expect(script).toBeInTheDocument();
 
     expect(script).toHaveAttribute('async');
     expect(script).toHaveAttribute('defer');
@@ -45,15 +39,9 @@ describe('loadScript', () => {
       src: 'https://example.com/script.js',
     });
 
-    const script = document.body.querySelector(
-      'script[src="https://example.com/script.js"]',
-    ) as HTMLScriptElement | null;
+    const script = document.body.querySelector('script[src="https://example.com/script.js"]');
 
-    expect(script).not.toBeNull();
-
-    if (!script) {
-      throw new Error('Script not found');
-    }
+    expect(script).toBeInTheDocument();
 
     expect(script).toHaveAttribute('async');
     expect(script).toHaveAttribute('defer');
@@ -69,15 +57,9 @@ describe('loadScript', () => {
       src: 'https://example.com/script.js',
     });
 
-    const script = document.head.querySelector(
-      'script[src="https://example.com/script.js"]',
-    ) as HTMLScriptElement | null;
+    const script = document.head.querySelector('script[src="https://example.com/script.js"]');
 
-    expect(script).not.toBeNull();
-
-    if (!script) {
-      throw new Error('Script not found');
-    }
+    expect(script).toBeInTheDocument();
 
     expect(script).not.toHaveAttribute('async');
     expect(script).not.toHaveAttribute('defer');
