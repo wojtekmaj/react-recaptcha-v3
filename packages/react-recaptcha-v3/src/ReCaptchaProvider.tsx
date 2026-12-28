@@ -203,7 +203,7 @@ export default function ReCaptchaProvider({
 
       (
         actualContainerElement.querySelector('.grecaptcha-badge') as HTMLDivElement | null
-      )?.style.setProperty('display', 'none');
+      )?.style.setProperty('visibility', 'hidden');
     }
 
     setClientId(nextClientId);
